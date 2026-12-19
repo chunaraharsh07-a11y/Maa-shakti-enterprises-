@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maa Shakti Enterprises | Premium Bracelets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#171615;--gold:#C6A769;--gold2:#9C7F45;--ivory:#F8F4EC;--beige:#E6DAC6;--ink:#2A2724;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ivory);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;z-index:20;background:var(--black);color:var(--beige)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:500 1.4rem var(--serif);color:var(--gold);text-decoration:none}
+nav{display:flex;gap:1.1rem;font-size:.92rem;align-items:center}
+nav a{text-decoration:none;cursor:pointer}
+.btn{display:inline-block;padding:.85rem 1.8rem;background:var(--gold);color:var(--black);border:0;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--beige)}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold)}
+.btn.dark{background:var(--black);color:var(--ivory)}
+.hero{background:var(--black);color:var(--ivory);padding:4.5rem 0 5.5rem}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);max-width:12ch}
+.hero p{color:var(--beige);max-width:42ch;margin:1.2rem 0 2rem}
+.hero-img{aspect-ratio:4/5;border:1px solid var(--gold2);background:#2b2926 center/cover;display:grid;place-items:center;color:var(--gold);font:1.1rem var(--serif);text-align:center;padding:2rem}
+section.s{padding:4rem 0}.alt{background:var(--beige)}
+.s h2{font-size:clamp(1.9rem,5vw,2.7rem);margin-bottom:1.6rem}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(2,1fr)}
+.card{background:var(--ivory);border:1px solid var(--beige);cursor:pointer;text-align:left;padding:0}
+.card .ph{aspect-ratio:1;background:var(--beige) center/cover}
+.card .b{padding:.9rem}.card h3{font-size:1.2rem}
+.price s{color:#8a8176;margin-left:.4rem;font-size:.9rem}
+.tag{font-size:.8rem;color:var(--gold2)}
+.reviews{display:grid;gap:1rem}.rev{border-left:2px solid var(--gold);padding-left:1rem}
+.why{display:grid;gap:1.2rem}
+form.news{display:flex;gap:.5rem;flex-wrap:wrap}
+input,select,textarea{font:inherit;padding:.75rem;border:1px solid #b9ad98;background:#fff;width:100%}
+form.news input{flex:1;min-width:200px;width:auto}
+footer{background:var(--black);color:var(--beige);padding:3rem 0 5rem;font-size:.95rem}
+footer .wrap{display:grid;gap:1.8rem}footer a{display:block;cursor:pointer;text-decoration:none}
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#25D366;color:#fff;text-decoration:none;padding:.8rem 1.1rem;border-radius:999px;font-weight:500}
+.view{display:none}.view.on{display:block}
+.page{padding:3rem 0;max-width:760px}.page h1{font-size:2.4rem;margin-bottom:1rem}.page h3{margin:1.4rem 0 .3rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}.overlay.on{display:block}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--ivory);z-index:41;overflow:auto;padding:1.4rem;transform:translateX(100%);transition:transform .25s}
+.panel.on{transform:none}
+.modal{position:fixed;inset:5% 0 auto;margin:auto;width:min(900px,94%);max-height:90vh;overflow:auto;background:var(--ivory);z-index:41;display:none;padding:1.4rem}.modal.on{display:block}
+.pd{display:grid;gap:1.4rem}.pd .main{aspect-ratio:1;background:var(--beige) center/cover}
+.thumbs{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}.thumbs div{width:64px;height:64px;background:var(--beige) center/cover;cursor:pointer;border:1px solid var(--gold2)}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--beige)}
+.row.t{font-weight:500}.q button{width:30px;height:30px;border:1px solid var(--gold2);background:none}
+.field{margin:.6rem 0}.field label{display:block;font-size:.9rem;margin-bottom:.2rem}
+.opt{border:1px solid var(--gold2);padding:.8rem;margin:.5rem 0;display:flex;gap:.6rem;align-items:flex-start}.opt input{width:auto;margin-top:.35rem}
+.note{font-size:.88rem;color:#6b6358}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:.5rem;border-bottom:1px solid var(--beige);text-align:left;vertical-align:top}
+.x{float:right;background:none;border:0;font-size:1.6rem}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.2fr .8fr}.grid{grid-template-columns:repeat(4,1fr)}.reviews,.why{grid-template-columns:repeat(3,1fr)}footer .wrap{grid-template-columns:2fr 1fr 1fr}.pd{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" onclick="go('home')" href="#">Maa Shakti</a>
+<nav><a onclick="go('shop')">Shop</a><a onclick="go('track')">Track order</a><a onclick="openCart()">Cart (<span id="cc">0</span>)</a></nav>
+</div></header>
+
+<div id="v-home" class="view on">
+<div class="hero"><div class="wrap"><div>
+<h1>Wear your identity. Define your elegance.</h1>
+<p>Bracelets made in Surat for people who notice the details. Cash on delivery across India.</p>
+<a class="btn" onclick="go('shop')" href="#">Shop bracelets</a> <a class="btn ghost" onclick="go('shop','ZODIAC')" href="#">Zodiac collection</a>
+</div><div class="hero-img" id="heroimg">Hero bracelet photograph: set it in Admin</div></div></div>
+<section class="s"><div class="wrap"><h2>Bestsellers</h2><div class="grid" id="g-best"></div></div></section>
+<section class="s alt"><div class="wrap"><h2>About Maa Shakti Enterprises</h2><p style="max-width:60ch">A Surat-based brand of premium bracelets and fashion accessories. Every piece is checked before it ships, and returns are accepted within 3 days of delivery for damaged, defective or wrong items.</p></div></section>
+<section class="s"><div class="wrap"><h2>New arrivals</h2><div class="grid" id="g-new"></div></div></section>
+<section class="s alt"><div class="wrap"><h2>Zodiac collection</h2><div class="grid" id="g-zod"></div></div></section>
+<section class="s"><div class="wrap"><h2>Premium collection</h2><div class="grid" id="g-pre"></div></div></section>
+<section class="s alt"><div class="wrap"><h2>What customers say</h2><div class="reviews">
+<div class="rev"><p>Looks far more expensive than the price. The packaging was lovely too.</p><p class="tag">Sample review. Replace with a real one.</p></div>
+<div class="rev"><p>Arrived in two days and the clasp is solid. Ordering again for a gift.</p><p class="tag">Sample review. Replace with a real one.</p></div>
+<div class="rev"><p>Easy cash on delivery and quick replies on WhatsApp.</p><p class="tag">Sample review. Replace with a real one.</p></div></div></div></section>
+<section class="s"><div class="wrap"><h2>Why choose us</h2><div class="why">
+<div><h3>Checked before dispatch</h3><p>Each bracelet is inspected for finish and clasp strength.</p></div>
+<div><h3>Cash on delivery</h3><p>Pay when it arrives. A ₹80 COD charge applies and is shown before you confirm.</p></div>
+<div><h3>3-day returns</h3><p>Damaged, defective or wrong item? Tell us within 3 days of delivery.</p></div></div></div></section>
+<section class="s alt"><div class="wrap"><h2>Gallery</h2><div class="grid" id="g-gal"></div></div></section>
+<section class="s"><div class="wrap"><h2>Get new designs first</h2>
+<form class="news" onsubmit="news(event)"><input type="email" required placeholder="Your email" aria-label="Email"><button class="btn dark">Subscribe</button></form>
+<p class="note" style="margin-top:.5rem">Subscriptions are saved to your WhatsApp enquiry for now. Connect an email service later.</p></div></section>
+</div>
+
+<div id="v-shop" class="view"><div class="wrap s" style="padding:3rem 1.25rem">
+<h2 style="font-size:2.4rem;margin-bottom:1rem">Shop all</h2>
+<select id="cat" onchange="renderShop()" style="max-width:260px;margin-bottom:1.2rem"><option value="">All collections</option><option value="ZODIAC">Zodiac</option><option value="PREMIUM">Premium</option><option value="REGULAR">Everyday</option></select>
+<div class="grid" id="g-shop"></div></div></div>
+
+<div id="v-track" class="view"><div class="wrap page"><h1>Track my order</h1>
+<p class="note">Enter your Order ID and the mobile number used for the order.</p>
+<div class="field"><label>Order ID</label><input id="tid" placeholder="MS-..."></div>
+<div class="field"><label>Mobile number</label><input id="tmob" inputmode="numeric"></div>
+<button class="btn dark" onclick="track()">Check status</button><div id="tres" style="margin-top:1.2rem"></div></div></div>
+
+<div id="v-orders" class="view"><div class="wrap page"><h1>My orders</h1><div id="myorders"></div></div></div>
+
+<div id="v-admin" class="view"><div class="wrap page" style="max-width:1000px"><h1>Admin</h1><div id="adm"></div></div></div>
+
+<div id="v-p-returns" class="view"><div class="wrap page"><h1>Return and refund policy</h1>
+<h3>3-day returns</h3><p>Request a return within 3 days after delivery.</p>
+<h3>Eligible reasons</h3><p>Damaged product, defective product, or wrong item delivered.</p>
+<h3>What we need</h3><p>Your Order ID, your mobile number, and clear photos or a video showing the problem. Message us on WhatsApp at 8849517050.</p>
+<h3>Conditions</h3><p>The item must be unused with original packaging. We review every request and will approve or reject it with a reason.</p>
+<h3>Refunds</h3><p>Prepaid orders are refunded to the original payment method where possible. COD orders are refunded to a verified bank account or UPI ID you give us. Tell us the refund timeline you were promised here once you finalise it with your payment provider.</p></div></div>
+<div id="v-p-shipping" class="view"><div class="wrap page"><h1>Shipping policy</h1><p>Orders ship from Surat, Gujarat. Once your parcel is handed to the courier we share the courier tracking ID and link on WhatsApp. Add your dispatch time and delivery estimates here once confirmed.</p></div></div>
+<div id="v-p-privacy" class="view"><div class="wrap page"><h1>Privacy policy</h1><p>We collect your name, mobile number, email and address only to fulfil your order. We do not sell your data. Contact us on 8849517050 to correct or delete your details.</p></div></div>
+<div id="v-p-terms" class="view"><div class="wrap page"><h1>Terms and conditions</h1><p>Prices are in Indian rupees and may change. Orders are confirmed after we verify details. Cash on delivery orders carry an additional ₹80 charge. Returns follow our return and refund policy. Have these terms reviewed by a legal professional before launch.</p></div></div>
+<div id="v-about" class="view"><div class="wrap page"><h1>About us</h1><p>Maa Shakti Enterprises is a Surat-based seller of premium bracelets and fashion accessories. GSTIN: 24DLKPC0628G1ZH.</p></div></div>
+<div id="v-contact" class="view"><div class="wrap page"><h1>Contact us</h1><p>Maa Shakti Enterprises<br>Surat, Gujarat, India<br>Phone / WhatsApp: 8849517050<br>GSTIN: 24DLKPC0628G1ZH</p><p style="margin-top:1rem"><a class="btn" href="https://wa.me/918849517050" target="_blank" rel="noopener">Message on WhatsApp</a></p></div></div>
+<div id="v-faq" class="view"><div class="wrap page"><h1>FAQ</h1>
+<h3>Do you offer cash on delivery?</h3><p>Yes, with an extra ₹80 charge shown before you confirm.</p>
+<h3>How do I track my order?</h3><p>Use Track my order with your Order ID and mobile number.</p>
+<h3>Can I return a bracelet?</h3><p>Within 3 days of delivery if it is damaged, defective or the wrong item.</p></div></div>
+
+<footer><div class="wrap">
+<div><h3 style="color:var(--gold);margin-bottom:.4rem">Maa Shakti Enterprises</h3><p>Surat, Gujarat, India<br>Phone / WhatsApp: 8849517050<br>GSTIN: 24DLKPC0628G1ZH</p></div>
+<div><a onclick="go('about')">About us</a><a onclick="go('contact')">Contact us</a><a onclick="go('faq')">FAQ</a><a onclick="go('orders')">My orders</a><a onclick="go('admin')">Admin</a></div>
+<div><a onclick="go('p-returns')">Return and refund policy</a><a onclick="go('p-shipping')">Shipping policy</a><a onclick="go('p-privacy')">Privacy policy</a><a onclick="go('p-terms')">Terms and conditions</a></div>
+</div></footer>
+<a class="wa" href="https://wa.me/918849517050" target="_blank" rel="noopener">WhatsApp us</a>
+
+<div class="overlay" id="ov" onclick="closeAll()"></div>
+<div class="modal" id="pm" role="dialog" aria-label="Product"></div>
+<aside class="panel" id="cart" aria-label="Cart"></aside>
+
+<script>
+const ADMIN_PASS="change-this-password"; // CHANGE THIS. Client-side only, see notes.
+const COD_FEE=80, WA="918849517050";
+const COUPONS={WELCOME10:{pct:10},MS100:{flat:100}};
+const $=id=>document.getElementById(id), ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let products=ls("ms_products",null)||[
+ {id:"p1",name:"Sample Gold Link Bracelet",desc:"Replace this sample from Admin.",price:1499,sale:999,cat:"Link",col:"PREMIUM",stock:10,avail:true,best:true,isnew:true,specs:"Material: add details\nLength: adjustable",imgs:[]}];
+let cart=ls("ms_cart",[]), orders=ls("ms_orders",[]), hero=ls("ms_hero",""), coupon=null, adminOn=false, cur=null;
+const sp=p=>p.sale&&p.sale<p.price?p.sale:p.price;
+function card(p){const im=p.imgs[0]?`background-image:url(${p.imgs[0]})`:"";return `<button class="card" onclick="openP('${p.id}')"><div class="ph" style="${im}"></div><div class="b"><h3>${esc(p.name)}</h3><p class="price">${inr(sp(p))}${sp(p)<p.price?`<s>${inr(p.price)}</s>`:""}</p>${p.avail&&p.stock>0?"":'<p class="tag">Sold out</p>'}</div></button>`}
+function fill(id,list){$(id).innerHTML=list.length?list.slice(0,4).map(card).join(""):"<p>Coming soon.</p>"}
+function renderHome(){const a=products.filter(p=>p.avail);fill("g-best",a.filter(p=>p.best));fill("g-new",a.filter(p=>p.isnew));fill("g-zod",a.filter(p=>p.col=="ZODIAC"));fill("g-pre",a.filter(p=>p.col=="PREMIUM"));$("g-gal").innerHTML=a.filter(p=>p.imgs[0]).slice(0,4).map(card).join("")||"<p>Upload product photos in Admin.</p>";const h=$("heroimg");if(hero){h.style.backgroundImage=`url(${hero})`;h.textContent=""}}
+function renderShop(){const c=$("cat").value;$("g-shop").innerHTML=products.filter(p=>p.avail&&(!c||p.col==c)).map(card).join("")||"<p>No products yet.</p>"}
+function go(v,c){closeAll();document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));$("v-"+v).classList.add("on");scrollTo(0,0);if(c)$("cat").value=c;if(v=="home")renderHome();if(v=="shop")renderShop();if(v=="orders")renderMine();if(v=="admin")renderAdmin();return false}
+function closeAll(){["ov"].forEach(i=>$(i).classList.remove("on"));$("pm").classList.remove("on");$("cart").classList.remove("on")}
+function openP(id){cur=products.find(p=>p.id==id);const p=cur,i0=p.imgs[0]?`background-image:url(${p.imgs[0]})`:"";
+$("pm").innerHTML=`<button class="x" onclick="closeAll()" aria-label="Close">×</button><div class="pd"><div><div class="main" id="mi" style="${i0}"></div><div class="thumbs">${p.imgs.map(u=>`<div style="background-image:url(${u})" onclick="$('mi').style.backgroundImage='url(${u})'"></div>`).join("")}</div></div>
+<div><h2>${esc(p.name)}</h2><p class="price" style="font-size:1.3rem">${inr(sp(p))}${sp(p)<p.price?`<s>${inr(p.price)}</s>`:""}</p><p style="margin:.8rem 0">${esc(p.desc)}</p>
+<h3 style="font-size:1.2rem">Specifications</h3><p style="white-space:pre-line">${esc(p.specs)}</p><p class="note" style="margin:.8rem 0">${p.stock>0?p.stock+" in stock":"Out of stock"}. 3-day returns for damaged, defective or wrong items.</p>
+<button class="btn dark" ${p.stock>0&&p.avail?"":"disabled"} onclick="add('${p.id}')">Add to cart</button> <button class="btn" ${p.stock>0&&p.avail?"":"disabled"} onclick="add('${p.id}',1)">Buy now</button></div></div>`;
+$("pm").classList.add("on");$("ov").classList.add("on")}
+function add(id,buy){const p=products.find(x=>x.id==id),l=cart.find(x=>x.id==id);if(l){if(l.q<p.stock)l.q++}else cart.push({id,q:1});save("ms_cart",cart);cc();buy?openCart(1):openCart()}
+function cc(){$("cc").textContent=cart.reduce((a,b)=>a+b.q,0)}
+function totals(m){const sub=cart.reduce((a,l)=>{const p=products.find(x=>x.id==l.id);return a+(p?sp(p)*l.q:0)},0);let d=0;if(coupon){d=coupon.pct?Math.round(sub*coupon.pct/100):coupon.flat;d=Math.min(d,sub)}const fee=m=="COD"?COD_FEE:0;return{sub,d,fee,total:sub-d+fee}}
+function openCart(co){$("ov").classList.add("on");$("cart").classList.add("on");co?checkout():drawCart()}
+function drawCart(){const t=totals("PREPAID");$("cart").innerHTML=`<button class="x" onclick="closeAll()" aria-label="Close">×</button><h2>Your cart</h2>`+(cart.length?cart.map(l=>{const p=products.find(x=>x.id==l.id);return p?`<div class="row"><div>${esc(p.name)}<br><span class="note">${inr(sp(p))}</span></div><div class="q"><button onclick="qty('${l.id}',-1)">−</button> ${l.q} <button onclick="qty('${l.id}',1)">+</button> <button onclick="rm('${l.id}')" aria-label="Remove">×</button></div></div>`:""}).join("")+`<div class="field" style="display:flex;gap:.5rem"><input id="cp" placeholder="Coupon code"><button class="btn dark" onclick="applyC()">Apply</button></div><div class="row"><span>Subtotal</span><span>${inr(t.sub)}</span></div>${t.d?`<div class="row"><span>Discount (${esc(coupon.code)})</span><span>−${inr(t.d)}</span></div>`:""}<button class="btn" style="width:100%;margin-top:1rem" onclick="checkout()">Checkout</button>`:"<p>Your cart is empty.</p>")}
+function qty(id,d){const l=cart.find(x=>x.id==id),p=products.find(x=>x.id==id);l.q=Math.max(1,Math.min(p.stock,l.q+d));save("ms_cart",cart);cc();drawCart()}
+function rm(id){cart=cart.filter(x=>x.id!=id);save("ms_cart",cart);cc();drawCart()}
+function applyC(){const c=$("cp").value.trim().toUpperCase();coupon=COUPONS[c]?{...COUPONS[c],code:c}:null;if(!coupon)alert("Coupon not valid.");drawCart()}
+function checkout(){if(!cart.length)return drawCart();$("cart").innerHTML=`<button class="x" onclick="closeAll()" aria-label="Close">×</button><h2>Checkout</h2>
+<div class="field"><label>Full name</label><input id="cn" autocomplete="name"></div><div class="field"><label>Mobile number</label><input id="cm" inputmode="numeric" maxlength="10" autocomplete="tel"></div><div class="field"><label>Email</label><input id="ce" type="email" autocomplete="email"></div>
+<div class="field"><label>Delivery address</label><textarea id="ca" rows="3" autocomplete="street-address"></textarea></div><div class="field"><label>City and PIN code</label><input id="cx"></div>
+<label class="opt"><input type="radio" name="pm" value="PREPAID" checked onchange="sum()"><span><b>Prepaid online</b><br><span class="note">UPI, cards, net banking. Online payment is not connected yet, so we send you a payment link on WhatsApp after you place the order.</span></span></label>
+<label class="opt"><input type="radio" name="pm" value="COD" onchange="sum()"><span><b>Cash on delivery</b><br><span class="note">An extra ₹${COD_FEE} COD charge applies.</span></span></label><div id="sm"></div>
+<button class="btn" style="width:100%;margin-top:1rem" onclick="place()">Place order</button><p class="note" style="margin-top:.6rem">Returns accepted within 3 days of delivery for damaged, defective or wrong items.</p>`;sum()}
+const method=()=>document.querySelector('input[name=pm]:checked').value;
+function sum(){const t=totals(method());$("sm").innerHTML=`<div class="row"><span>Subtotal</span><span>${inr(t.sub)}</span></div>${t.d?`<div class="row"><span>Discount</span><span>−${inr(t.d)}</span></div>`:""}${t.fee?`<div class="row"><span>COD charge</span><span>${inr(t.fee)}</span></div>`:""}<div class="row t"><span>Total to pay</span><span>${inr(t.total)}</span></div>`}
+function place(){const n=$("cn").value.trim(),m=$("cm").value.trim(),e=$("ce").value.trim(),a=$("ca").value.trim(),x=$("cx").value.trim();
+if(!n||!/^[6-9]\d{9}$/.test(m)||!/^\S+@\S+\.\S+$/.test(e)||a.length<10||x.length<4)return alert("Please fill every field correctly. Mobile must be a 10-digit Indian number.");
+const mt=method(),t=totals(mt),items=cart.map(l=>{const p=products.find(x=>x.id==l.id);return{id:p.id,name:p.name,q:l.q,price:sp(p)}});
+const o={id:"MS-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.floor(1000+Math.random()*9000),name:n,mobile:m,email:e,address:a+", "+x,method:mt,pay:mt=="COD"?"Pay on delivery":"Awaiting payment",status:"Order Placed",items,...t,coupon:coupon?coupon.code:"",awb:"",courier:"",trackUrl:"",at:Date.now()};
+items.forEach(i=>{const p=products.find(x=>x.id==i.id);p.stock=Math.max(0,p.stock-i.q)});save("ms_products",products);orders.push(o);save("ms_orders",orders);cart=[];coupon=null;save("ms_cart",cart);cc();
+const msg=`New order ${o.id}%0A${items.map(i=>i.name+" x"+i.q).join("%0A")}%0ATotal: ${inr(o.total)} (${mt})%0AName: ${n}%0AMobile: ${m}%0AAddress: ${o.address}`;
+$("cart").innerHTML=`<button class="x" onclick="closeAll()" aria-label="Close">×</button><h2>Order placed</h2><p>Your Order ID is <b>${o.id}</b>. Keep it to track your order.</p><div class="row t"><span>Total (${mt=="COD"?"incl. ₹80 COD charge":"prepaid"})</span><span>${inr(o.total)}</span></div><p class="note" style="margin:.8rem 0">Tap below to send your order to us on WhatsApp. This is how we receive and confirm it${mt=="PREPAID"?" and share the payment link":""}.</p><a class="btn" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">Send order on WhatsApp</a>`}
+function track(){const o=orders.find(x=>x.id==$("tid").value.trim()&&x.mobile==$("tmob").value.trim());$("tres").innerHTML=o?statusHtml(o):"<p>No order found. Check the Order ID and mobile number. Orders placed on another device are not visible here.</p>"}
+const ST=["Order Placed","Confirmed","Processing","Shipped","Out for Delivery","Delivered"];
+function statusHtml(o){return `<p><b>${o.id}</b>: ${esc(o.status)}</p><p>${ST.map((s,i)=>(i<=ST.indexOf(o.status)?"● ":"○ ")+s).join("<br>")}</p>${o.awb?`<p style="margin-top:.6rem">Courier: ${esc(o.courier)}<br>Tracking ID: ${esc(o.awb)}<br>${o.trackUrl?`<a href="${esc(o.trackUrl)}" target="_blank" rel="noopener">Track with courier</a>`:""}</p>`:'<p class="note" style="margin-top:.6rem">Courier tracking ID will appear here once your parcel is shipped.</p>'}`}
+function renderMine(){$("myorders").innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="row" style="display:block">${statusHtml(o)}<p class="note">${inr(o.total)} · ${o.method}</p></div>`).join(""):"<p>No orders on this device yet.</p>"}
+function news(e){e.preventDefault();window.open(`https://wa.me/${WA}?text=Please add me to your new-design updates: ${encodeURIComponent(e.target[0].value)}`,"_blank")}
+/* ADMIN */
+function renderAdmin(){const a=$("adm");if(!adminOn){a.innerHTML=`<div class="field"><label>Admin password</label><input id="ap" type="password"></div><button class="btn dark" onclick="login()">Log in</button><p class="note" style="margin-top:.8rem">Data on this site is stored in this browser only. A real secure admin needs the Next.js backend from step 1.</p>`;return}
+const e=cur&&cur.edit?cur.edit:{};a.innerHTML=`<h3>${e.id?"Edit":"Add"} product</h3><div class="field"><label>Name</label><input id="an" value="${esc(e.name)}"></div><div class="field"><label>Description</label><textarea id="ad" rows="3">${esc(e.desc)}</textarea></div><div class="field"><label>Specifications (one per line)</label><textarea id="as" rows="3">${esc(e.specs)}</textarea></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div class="field"><label>Selling price (₹)</label><input id="apr" type="number" value="${e.price??""}"></div><div class="field"><label>Discounted price (₹)</label><input id="asl" type="number" value="${e.sale??""}"></div><div class="field"><label>Category</label><input id="ac" value="${esc(e.cat)}"></div><div class="field"><label>Stock</label><input id="ast" type="number" value="${e.stock??""}"></div></div>
+<div class="field"><label>Collection</label><select id="acl">${["REGULAR","ZODIAC","PREMIUM"].map(c=>`<option ${e.col==c?"selected":""}>${c}</option>`).join("")}</select></div>
+<div class="field"><label>Photos (several allowed)</label><input id="ai" type="file" accept="image/*" multiple></div>
+<label><input type="checkbox" id="ab" style="width:auto" ${e.best?"checked":""}> Bestseller</label> <label><input type="checkbox" id="an2" style="width:auto" ${e.isnew?"checked":""}> New arrival</label> <label><input type="checkbox" id="aa" style="width:auto" ${e.avail===false?"":"checked"}> Available</label><br><br>
+<button class="btn dark" onclick="saveP('${e.id||""}')">Save product</button>
+<h3 style="margin-top:2rem">Products</h3><table>${products.map(p=>`<tr><td>${esc(p.name)}<br><span class="note">${inr(sp(p))} · stock ${p.stock}</span></td><td><a href="#" onclick="return editP('${p.id}')">Edit</a> · <a href="#" onclick="return delP('${p.id}')">Delete</a></td></tr>`).join("")}</table>
+<h3 style="margin-top:2rem">Homepage hero photo</h3><input type="file" accept="image/*" onchange="setHero(this)">
+<h3 style="margin-top:2rem">Orders (this browser only)</h3><p class="note">Real orders reach you on WhatsApp. Add the courier tracking ID only after the courier gives it to you.</p><table>${orders.slice().reverse().map(o=>`<tr><td><b>${o.id}</b><br>${esc(o.name)}, ${o.mobile}<br>${esc(o.address)}<br>${o.items.map(i=>esc(i.name)+" x"+i.q).join(", ")}<br>${inr(o.total)} · ${o.method} · ${o.pay}</td><td><select onchange="upd('${o.id}','status',this.value)">${ST.map(s=>`<option ${o.status==s?"selected":""}>${s}</option>`).join("")}</select><input placeholder="Courier" value="${esc(o.courier)}" onchange="upd('${o.id}','courier',this.value)"><input placeholder="Courier tracking ID" value="${esc(o.awb)}" onchange="upd('${o.id}','awb',this.value)"><input placeholder="Tracking link" value="${esc(o.trackUrl)}" onchange="upd('${o.id}','trackUrl',this.value)"><select onchange="upd('${o.id}','pay',this.value)">${["Awaiting payment","Paid","Pay on delivery","Refunded"].map(s=>`<option ${o.pay==s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table>
+<p style="margin-top:1rem"><a href="#" onclick="adminOn=false;renderAdmin();return false">Log out</a></p>`}
+function login(){if($("ap").value===ADMIN_PASS){adminOn=true;renderAdmin()}else alert("Wrong password.")}
+const shrink=f=>new Promise(r=>{const fr=new FileReader;fr.onload=()=>{const im=new Image;im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.72))};im.src=fr.result};fr.readAsDataURL(f)});
+async function saveP(id){const n=$("an").value.trim(),pr=+$("apr").value;if(!n||!pr)return alert("Name and selling price are required.");const old=products.find(p=>p.id==id),imgs=[...(old?old.imgs:[])];for(const f of $("ai").files)imgs.push(await shrink(f));
+const p={id:id||"p"+Date.now(),name:n,desc:$("ad").value,specs:$("as").value,price:pr,sale:+$("asl").value||0,cat:$("ac").value,col:$("acl").value,stock:+$("ast").value||0,avail:$("aa").checked,best:$("ab").checked,isnew:$("an2").checked,imgs};
+products=id?products.map(x=>x.id==id?p:x):[...products,p];try{save("ms_products",products)}catch{return alert("Browser storage is full. Use fewer or smaller photos.")}cur=null;renderAdmin()}
+function editP(id){cur={edit:products.find(p=>p.id==id)};renderAdmin();scrollTo(0,0);return false}
+function delP(id){if(confirm("Delete this product?")){products=products.filter(p=>p.id!=id);save("ms_products",products);renderAdmin()}return false}
+async function setHero(i){hero=await shrink(i.files[0]);save("ms_hero",hero);alert("Hero photo saved.")}
+function upd(id,k,v){const o=orders.find(x=>x.id==id);o[k]=v;save("ms_orders",orders)}
+cc();renderHome();
+</script>
+</body>
+</html>
